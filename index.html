@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>AI Проводник — Меню и цены</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #E31E24;
+      --red-dark: #B90F16;
+      --text: #2B2B2B;
+      --bg: #F7F7F7;
+      --card: #FFFFFF;
+      --muted: #666;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* Header Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+      color: #fff;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 17px;
+      opacity: 0.95;
+      margin-bottom: 20px;
+    }
+    .badges {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Navigation */
+    nav {
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.2s ease;
+    }
+    nav a:hover {
+      background: rgba(227,30,36,0.08);
+      color: var(--red);
+    }
+    nav a.active {
+      background: var(--red);
+      color: white;
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 1100px;
+      margin: -30px auto 60px;
+      padding: 0 16px;
+    }
+
+    /* Grid Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 32px; }
+    }
+
+    /* Card Styles */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    }
+    .card__head {
+      background: linear-gradient(135deg, rgba(227,30,36,0.1), rgba(185,15,22,0.08));
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .card__title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--red-dark);
+      letter-spacing: 0.3px;
+    }
+    .list {
+      padding: 12px 16px 16px;
+    }
+    .row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 8px;
+      border-bottom: 1px dashed rgba(0,0,0,0.08);
+    }
+    .row:last-child {
+      border-bottom: none;
+    }
+    .name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .price {
+      font-weight: 700;
+      color: var(--red-dark);
+      background: rgba(227,30,36,0.08);
+      padding: 6px 12px;
+      border-radius: 999px;
+      min-width: 80px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Info Boxes */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 32px 0;
+    }
+    @media (max-width: 640px) {
+      .info-grid { grid-template-columns: 1fr; }
+    }
+    .info-box {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      border-left: 4px solid var(--red);
+    }
+    .info-box h3 {
+      color: var(--red-dark);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .info-box p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* CTA Buttons */
+    .cta-section {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: white;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(227,30,36,0.4);
+    }
+    .btn-secondary {
+      background: white;
+      color: var(--red);
+      border: 2px solid var(--red);
+    }
+    .btn-secondary:hover {
+      background: var(--red);
+      color: white;
+    }
+
+    /* Footer */
+    footer {
+      background: #2B2B2B;
+      color: rgba(255,255,255,0.8);
+      text-align: center;
+      padding: 32px 24px;
+      margin-top: 60px;
+    }
+    footer p {
+      margin: 6px 0;
+    }
+    footer .small {
+      font-size: 13px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>🚂 Меню на борту</h1>
+    <p>Напитки, закуски и сервисы. Актуальные позиции у проводника.</p>
+    <div class="badges">
+      <span class="badge">AI‑Проводник</span>
+      <span class="badge">РЖД Экспресс</span>
+    </div>
+  </div>
+
+  <nav>
+    <div class="container">
+      <a href="index.html" class="active">📋 Меню</a>
+      <a href="faq.html">❓ FAQ</a>
+      <a href="order.html">🛒 Заказать</a>
+      <a href="about.html">ℹ️ О сервисе</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <div class="grid" id="menu"></div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>💳 Оплата</h3>
+        <p>Наличными или картой проводнику при получении</p>
+      </div>
+      <div class="info-box">
+        <h3>⏱️ Доставка</h3>
+        <p>10-15 минут в зависимости от загруженности</p>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <a href="order.html" class="btn btn-primary">🛒 Сделать заказ</a>
+      <a href="https://t.me/AI_provodnik_railways_bot" class="btn btn-secondary">📱 Открыть бота</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>🚂 AI Проводник</strong> — цифровой помощник пассажиров РЖД</p>
+    <p class="small">Сервис работает 24/7 в тестовом режиме</p>
+  </footer>
+
+  <script>
+    const MENU_DATA = [
+      {
+        title: "☕ Горячие напитки",
+        items: [
+          { name: "Чай чёрный/зелёный", price: 70, note: "с сахаром и лимоном" },
+          { name: "Кофе растворимый", price: 120, note: "180 мл" },
+          { name: "Кофе 3‑в‑1", price: 110 }
+        ]
+      },
+      {
+        title: "💧 Холодные напитки",
+        items: [
+          { name: "Вода 0.5л", price: 70, note: "негазированная" },
+          { name: "Сок в ассортименте", price: 100 },
+          { name: "Лимонад 0.5л", price: 120 }
+        ]
+      },
+      {
+        title: "🍪 Снеки и сладкое",
+        items: [
+          { name: "Печенье/вафли", price: 80 },
+          { name: "Шоколад плитка", price: 120 },
+          { name: "Орехи/сухофрукты", price: 150 }
+        ]
+      },
+      {
+        title: "🍜 Быстрые блюда",
+        items: [
+          { name: "Лапша б/п", price: 130 },
+          { name: "Каша б/п", price: 120 },
+          { name: "Разогрев вашего блюда", price: 0, note: "бесплатно" }
+        ]
+      },
+      {
+        title: "🛎️ Сервисы",
+        items: [
+          { name: "Кипяток", price: 0, note: "бесплатно круглосуточно" },
+          { name: "Постельное бельё", price: 0, note: "включено в тариф" },
+          { name: "Гигиенический набор", price: 70 }
+        ]
+      },
+      {
+        title: "🎁 Дополнительно",
+        items: [
+          { name: "Чай в пакетиках (на вынос)", price: 30 },
+          { name: "Одноразовый стакан", price: 10 },
+          { name: "Сахар/сливки", price: 10 }
+        ]
+      }
+    ];
+
+    function formatPrice(p) {
+      return p === 0 ? "бесплатно" : `${p} ₽`;
+    }
+
+    const grid = document.getElementById("menu");
+    MENU_DATA.forEach(cat => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card__head">
+          <h3 class="card__title">${cat.title}</h3>
+        </div>
+        <div class="list">
+          ${cat.items.map(it => `
+            <div class="row">
+              <div>
+                <div class="name">${it.name}</div>
+                ${it.note ? `<div class="note">${it.note}</div>` : ""}
+              </div>
+              <div class="price">${formatPrice(it.price)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>

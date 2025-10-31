@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>AI Проводник — О сервисе</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #E31E24;
+      --red-dark: #B90F16;
+      --text: #2B2B2B;
+      --bg: #F7F7F7;
+      --card: #FFFFFF;
+      --muted: #666;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* Header Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+      color: #fff;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 17px;
+      opacity: 0.95;
+      margin-bottom: 20px;
+    }
+    .badges {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Navigation */
+    nav {
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.2s ease;
+    }
+    nav a:hover {
+      background: rgba(227,30,36,0.08);
+      color: var(--red);
+    }
+    nav a.active {
+      background: var(--red);
+      color: white;
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 1000px;
+      margin: 40px auto 60px;
+      padding: 0 16px;
+    }
+
+    /* Content Card */
+    .content-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+    }
+    .content-card h2 {
+      color: var(--red-dark);
+      font-size: 28px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(227,30,36,0.2);
+    }
+    .content-card p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .content-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin: 32px 0;
+    }
+    @media (max-width: 768px) {
+      .features-grid { grid-template-columns: 1fr; }
+    }
+    .feature-card {
+      background: linear-gradient(135deg, rgba(227,30,36,0.05), rgba(185,15,22,0.02));
+      border-radius: var(--radius);
+      padding: 24px;
+      border-left: 4px solid var(--red);
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .feature-icon {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+    .feature-card h3 {
+      color: var(--red-dark);
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* Stats Section */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 32px 0;
+    }
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+    .stat-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .stat-number {
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--red-dark);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Tech Stack */
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 24px 0;
+    }
+    .tech-badge {
+      background: rgba(227,30,36,0.1);
+      color: var(--red-dark);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid rgba(227,30,36,0.2);
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: white;
+      padding: 50px 40px;
+      border-radius: var(--radius);
+      text-align: center;
+      margin: 40px 0;
+      box-shadow: 0 10px 30px rgba(227,30,36,0.25);
+    }
+    .cta-section h2 {
+      font-size: 32px;
+      margin-bottom: 16px;
+      border: none;
+      padding: 0;
+      color: white;
+    }
+    .cta-section p {
+      font-size: 18px;
+      margin-bottom: 28px;
+      opacity: 0.95;
+      color: white;
+    }
+    .btn-telegram {
+      display: inline-block;
+      padding: 16px 40px;
+      background: white;
+      color: var(--red);
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    .btn-telegram:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    /* Footer */
+    footer {
+      background: #2B2B2B;
+      color: rgba(255,255,255,0.8);
+      text-align: center;
+      padding: 32px 24px;
+      margin-top: 60px;
+    }
+    footer p {
+      margin: 6px 0;
+    }
+    footer .small {
+      font-size: 13px;
+      opacity: 0.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 32px; }
+      .content-card { padding: 28px 24px; }
+      .content-card h2 { font-size: 24px; }
+      .cta-section { padding: 36px 24px; }
+      .cta-section h2 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>🤖 О сервисе AI Проводник</h1>
+    <p>Цифровой помощник нового поколения для пассажиров РЖД</p>
+    <div class="badges">
+      <span class="badge">Работает на GigaChat</span>
+      <span class="badge">24/7 онлайн</span>
+      <span class="badge">Бета-версия</span>
+    </div>
+  </div>
+
+  <nav>
+    <div class="container">
+      <a href="index.html">📋 Меню</a>
+      <a href="faq.html">❓ FAQ</a>
+      <a href="order.html">🛒 Заказать</a>
+      <a href="about.html" class="active">ℹ️ О сервисе</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <div class="content-card">
+      <h2>🚂 Что такое AI Проводник?</h2>
+      <p><strong>AI Проводник</strong> — это инновационный Telegram-бот, который помогает пассажирам поездов РЖД получать информацию о меню, ценах, правилах поездки и делать заказы прямо со своего места.</p>
+      <p>Вместо того чтобы идти к проводнику за каждой мелочью, вы можете просто написать боту — и он либо ответит сам (через AI), либо вызовет проводника к вашему месту.</p>
+      <p>Сервис работает в тестовом режиме с октября 2025 года и постоянно улучшается на основе обратной связи пассажиров.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI-помощник</h3>
+        <p>Умный чат-бот на базе GigaChat отвечает на любые вопросы о поездке, меню, правилах РЖД.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Онлайн-меню</h3>
+        <p>Актуальные цены и ассортимент напитков, закусок, быстрых блюд — всё в одном месте.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🛒</div>
+        <h3>Быстрый заказ</h3>
+        <p>Оформите заказ за 30 секунд — укажите место и выберите позиции. Проводник принесёт всё за 10-15 минут.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <h3>Вызов проводника</h3>
+        <p>Одна кнопка — и проводник получит уведомление с вашим номером вагона и места.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <h3>Удобная оплата</h3>
+        <p>Наличными или картой при получении. Никаких предоплат — всё по факту.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">❓</div>
+        <h3>База знаний</h3>
+        <p>25+ готовых ответов на популярные вопросы: от курения до Wi-Fi в вагоне.</p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h2>📊 Статистика сервиса</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">10+</div>
+          <div class="stat-label">Маршрутов тестирования</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Работа без выходных</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">&lt;5 сек</div>
+          <div class="stat-label">Среднее время ответа AI</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h2>⚙️ Технологии</h2>
+      <p>Сервис построен на современном стеке технологий для обеспечения стабильности и быстродействия:</p>
+      <div class="tech-stack">
+        <span class="tech-badge">Python 3.13</span>
+        <span class="tech-badge">python-telegram-bot</span>
+        <span class="tech-badge">GigaChat API</span>
+        <span class="tech-badge">Netlify (хостинг)</span>
+        <span class="tech-badge">HTML5 + CSS3</span>
+        <span class="tech-badge">Vanilla JavaScript</span>
+      </div>
+      <p style="margin-top: 20px;">AI-помощник работает на базе <strong>GigaChat</strong> — большой языковой модели от Сбера, обученной на русскоязычных данных и адаптированной специально для задач РЖД.</p>
+    </div>
+
+    <div class="content-card">
+      <h2>🎯 Наша миссия</h2>
+      <p>Сделать путешествие на поезде максимально комфортным через современные технологии.</p>
+      <p>Мы верим, что даже в поездке дальнего следования пассажиры должны получать сервис уровня 21 века — быстрый, удобный и понятный.</p>
+      <p><strong>AI Проводник</strong> — это первый шаг к полной цифровизации сервиса на борту поездов РЖД.</p>
+    </div>
+
+    <div class="cta-section">
+      <h2>🚀 Попробуйте прямо сейчас!</h2>
+      <p>Откройте бота в Telegram и начните диалог — это бесплатно и занимает 10 секунд</p>
+      <a href="https://t.me/AI_provodnik_railways_bot" class="btn-telegram">📱 Открыть AI Проводник</a>
+    </div>
+
+    <div class="content-card">
+      <h2>📞 Обратная связь</h2>
+      <p>Мы постоянно улучшаем сервис и очень ценим ваше мнение!</p>
+      <p>Если у вас есть предложения, замечания или вы нашли ошибку — напишите нам:</p>
+      <p style="margin-top: 16px;">
+        <strong>Telegram:</strong> <a href="https://t.me/AI_provodnik_railways_bot" style="color: var(--red); text-decoration: none; font-weight: 600;">@AI_provodnik_railways_bot</a><br>
+        <strong>Email:</strong> <a href="mailto:support@aiprovodnik.ru" style="color: var(--red); text-decoration: none; font-weight: 600;">support@aiprovodnik.ru</a>
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>🚂 AI Проводник</strong> — цифровой помощник пассажиров РЖД</p>
+    <p class="small">Проект находится в стадии бета-тестирования • Версия 1.0.0</p>
+    <p class="small">© 2025 AI Проводник. Не является официальным сервисом РЖД.</p>
+  </footer>
+</body>
+</html>

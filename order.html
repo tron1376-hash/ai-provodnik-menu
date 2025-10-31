@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>AI Проводник — Оформить заказ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #E31E24;
+      --red-dark: #B90F16;
+      --text: #2B2B2B;
+      --bg: #F7F7F7;
+      --card: #FFFFFF;
+      --muted: #666;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* Header Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+      color: #fff;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 17px;
+      opacity: 0.95;
+    }
+
+    /* Navigation */
+    nav {
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.2s ease;
+    }
+    nav a:hover {
+      background: rgba(227,30,36,0.08);
+      color: var(--red);
+    }
+    nav a.active {
+      background: var(--red);
+      color: white;
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 800px;
+      margin: 40px auto 60px;
+      padding: 0 16px;
+    }
+
+    /* Form Card */
+    .form-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+    }
+    .form-card h2 {
+      color: var(--red-dark);
+      font-size: 24px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(227,30,36,0.2);
+    }
+
+    /* Menu Selection */
+    .menu-category {
+      margin-bottom: 28px;
+    }
+    .category-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: rgba(247,247,247,0.8);
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .menu-item:hover {
+      background: rgba(227,30,36,0.05);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .menu-item.selected {
+      background: rgba(227,30,36,0.1);
+      border: 2px solid var(--red);
+    }
+
+    .item-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+    .item-checkbox {
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+      accent-color: var(--red);
+    }
+    .item-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .item-price {
+      font-weight: 700;
+      color: var(--red-dark);
+      font-size: 16px;
+      min-width: 80px;
+      text-align: right;
+    }
+
+    /* Quantity Controls */
+    .qty-controls {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-left: 12px;
+    }
+    .menu-item.selected .qty-controls {
+      display: flex;
+    }
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: var(--red);
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+      transition: all 0.2s ease;
+    }
+    .qty-btn:hover {
+      background: var(--red-dark);
+      transform: scale(1.05);
+    }
+    .qty-btn:active {
+      transform: scale(0.95);
+    }
+    .qty-value {
+      font-weight: 700;
+      font-size: 16px;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 24px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid rgba(0,0,0,0.1);
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(227,30,36,0.1);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .form-helper {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: linear-gradient(135deg, rgba(227,30,36,0.08), rgba(185,15,22,0.05));
+      border: 2px solid rgba(227,30,36,0.2);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .summary-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--red-dark);
+      margin-bottom: 16px;
+    }
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(0,0,0,0.1);
+    }
+    .summary-item:last-child {
+      border-bottom: none;
+    }
+    .summary-total {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--red-dark);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px solid var(--red);
+    }
+    #orderSummary:empty::before {
+      content: "Выберите позиции из меню выше";
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Submit Button */
+    .btn-submit {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: white;
+      border: none;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(227,30,36,0.3);
+    }
+    .btn-submit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(227,30,36,0.4);
+    }
+    .btn-submit:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    .btn-submit:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Success Message */
+    .success-message {
+      display: none;
+      background: #10B981;
+      color: white;
+      padding: 20px;
+      border-radius: var(--radius);
+      text-align: center;
+      margin-bottom: 24px;
+      font-weight: 600;
+      animation: slideDown 0.4s ease;
+    }
+    .success-message.show {
+      display: block;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    footer {
+      background: #2B2B2B;
+      color: rgba(255,255,255,0.8);
+      text-align: center;
+      padding: 32px 24px;
+      margin-top: 60px;
+    }
+    footer p {
+      margin: 6px 0;
+    }
+    footer .small {
+      font-size: 13px;
+      opacity: 0.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 32px; }
+      .form-card { padding: 24px 20px; }
+      .menu-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .item-price {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>🛒 Оформить заказ</h1>
+    <p>Выберите позиции и укажите место доставки</p>
+  </div>
+
+  <nav>
+    <div class="container">
+      <a href="index.html">📋 Меню</a>
+      <a href="faq.html">❓ FAQ</a>
+      <a href="order.html" class="active">🛒 Заказать</a>
+      <a href="about.html">ℹ️ О сервисе</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <div id="successMessage" class="success-message">
+      ✅ Заказ успешно отправлен! Проводник подойдёт в течение 10-15 минут.
+    </div>
+
+    <div class="form-card">
+      <h2>🍽️ Выберите позиции</h2>
+      <div id="menuSelection"></div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-title">📋 Ваш заказ</div>
+      <div id="orderSummary"></div>
+      <div class="summary-total">
+        Итого: <span id="totalPrice">0 ₽</span>
+      </div>
+    </div>
+
+    <form id="orderForm" class="form-card">
+      <h2>📍 Данные для доставки</h2>
+      
+      <div class="form-group">
+        <label for="carriage">🚃 Номер вагона *</label>
+        <input type="number" id="carriage" required min="1" max="20" placeholder="Например: 5">
+        <div class="form-helper">Указан на билете и табличке вагона</div>
+      </div>
+
+      <div class="form-group">
+        <label for="seat">💺 Номер места *</label>
+        <input type="number" id="seat" required min="1" max="100" placeholder="Например: 12">
+        <div class="form-helper">Указан на билете над/около вашего места</div>
+      </div>
+
+      <div class="form-group">
+        <label for="comment">💬 Комментарий к заказу (необязательно)</label>
+        <textarea id="comment" placeholder="Например: без сахара, с лимоном"></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submitBtn" disabled>
+        📱 Отправить заказ в бот
+      </button>
+    </form>
+  </div>
+
+  <footer>
+    <p><strong>🚂 AI Проводник</strong> — цифровой помощник пассажиров РЖД</p>
+    <p class="small">Оплата при получении наличными или картой</p>
+  </footer>
+
+  <script>
+    // ВАЖНО: Замените на username вашего бота (без @)
+    const BOT_USERNAME = "AI_provodnik_railways_bot";
+
+    const MENU_DATA = [
+      {
+        category: "☕ Горячие напитки",
+        items: [
+          { id: "tea", name: "Чай чёрный/зелёный", price: 70 },
+          { id: "coffee", name: "Кофе растворимый", price: 120 },
+          { id: "coffee3in1", name: "Кофе 3-в-1", price: 110 }
+        ]
+      },
+      {
+        category: "💧 Холодные напитки",
+        items: [
+          { id: "water", name: "Вода 0.5л", price: 70 },
+          { id: "juice", name: "Сок", price: 100 },
+          { id: "lemonade", name: "Лимонад 0.5л", price: 120 }
+        ]
+      },
+      {
+        category: "🍪 Снеки",
+        items: [
+          { id: "cookies", name: "Печенье/вафли", price: 80 },
+          { id: "chocolate", name: "Шоколад", price: 120 },
+          { id: "nuts", name: "Орехи/сухофрукты", price: 150 }
+        ]
+      },
+      {
+        category: "🍜 Быстрые блюда",
+        items: [
+          { id: "noodles", name: "Лапша б/п", price: 130 },
+          { id: "porridge", name: "Каша б/п", price: 120 }
+        ]
+      }
+    ];
+
+    let selectedItems = {};
+
+    // Рендер меню
+    const menuContainer = document.getElementById("menuSelection");
+    MENU_DATA.forEach(cat => {
+      const categoryDiv = document.createElement("div");
+      categoryDiv.className = "menu-category";
+      categoryDiv.innerHTML = `<div class="category-title">${cat.category}</div>`;
+      
+      cat.items.forEach(item => {
+        const itemDiv = document.createElement("div");
+        itemDiv.className = "menu-item";
+        itemDiv.dataset.id = item.id;
+        itemDiv.innerHTML = `
+          <div class="item-info">
+            <input type="checkbox" class="item-checkbox" data-id="${item.id}">
+            <span class="item-name">${item.name}</span>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" data-action="minus" data-id="${item.id}">−</button>
+            <span class="qty-value" data-id="${item.id}">1</span>
+            <button type="button" class="qty-btn" data-action="plus" data-id="${item.id}">+</button>
+          </div>
+          <span class="item-price">${item.price} ₽</span>
+        `;
+        categoryDiv.appendChild(itemDiv);
+
+        // Обработчик чекбокса
+        const checkbox = itemDiv.querySelector(".item-checkbox");
+        checkbox.addEventListener("change", (e) => {
+          if (e.target.checked) {
+            selectedItems[item.id] = { name: item.name, price: item.price, qty: 1 };
+            itemDiv.classList.add("selected");
+          } else {
+            delete selectedItems[item.id];
+            itemDiv.classList.remove("selected");
+          }
+          updateSummary();
+        });
+
+        // Обработчики количества
+        itemDiv.querySelectorAll(".qty-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const action = btn.dataset.action;
+            const id = btn.dataset.id;
+            if (selectedItems[id]) {
+              if (action === "plus") {
+                selectedItems[id].qty++;
+              } else if (action === "minus" && selectedItems[id].qty > 1) {
+                selectedItems[id].qty--;
+              }
+              itemDiv.querySelector(`.qty-value[data-id="${id}"]`).textContent = selectedItems[id].qty;
+              updateSummary();
+            }
+          });
+        });
+      });
+      
+      menuContainer.appendChild(categoryDiv);
+    });
+
+    // Обновление итогов
+    function updateSummary() {
+      const summaryDiv = document.getElementById("orderSummary");
+      const totalDiv = document.getElementById("totalPrice");
+      const submitBtn = document.getElementById("submitBtn");
+      
+      summaryDiv.innerHTML = "";
+      let total = 0;
+
+      Object.values(selectedItems).forEach(item => {
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+        
+        const div = document.createElement("div");
+        div.className = "summary-item";
+        div.innerHTML = `
+          <span>${item.name} × ${item.qty}</span>
+          <span>${itemTotal} ₽</span>
+        `;
+        summaryDiv.appendChild(div);
+      });
+
+      totalDiv.textContent = `${total} ₽`;
+      submitBtn.disabled = Object.keys(selectedItems).length === 0;
+    }
+
+    // Отправка заказа
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      
+      const carriage = document.getElementById("carriage").value;
+      const seat = document.getElementById("seat").value;
+      const comment = document.getElementById("comment").value;
+
+      if (Object.keys(selectedItems).length === 0) {
+        alert("Выберите хотя бы одну позицию!");
+        return;
+      }
+
+      // Формируем текст заказа
+      let orderText = `🛒 НОВЫЙ ЗАКАЗ\n\n`;
+      orderText += `📍 Место: Вагон ${carriage}, место ${seat}\n\n`;
+      orderText += `📋 Заказ:\n`;
+      
+      let total = 0;
+      Object.values(selectedItems).forEach(item => {
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+        orderText += `• ${item.name} × ${item.qty} = ${itemTotal} ₽\n`;
+      });
+      
+      orderText += `\n💰 Итого: ${total} ₽`;
+      
+      if (comment) {
+        orderText += `\n\n💬 Комментарий: ${comment}`;
+      }
+
+      // Открываем бота с предзаполненным сообщением
+      const telegramUrl = `https://t.me/${BOT_USERNAME}?start=order&text=${encodeURIComponent(orderText)}`;
+      
+      // Показываем сообщение об успехе
+      document.getElementById("successMessage").classList.add("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      
+      // Открываем Telegram через 1 секунду
+      setTimeout(() => {
+        window.open(telegramUrl, "_blank");
+      }, 1000);
+
+      // Очищаем форму через 3 секунды
+      setTimeout(() => {
+        document.getElementById("orderForm").reset();
+        selectedItems = {};
+        document.querySelectorAll(".menu-item").forEach(el => {
+          el.classList.remove("selected");
+          el.querySelector(".item-checkbox").checked = false;
+        });
+        updateSummary();
+        document.getElementById("successMessage").classList.remove("show");
+      }, 3000);
+    });
+  </script>
+</body>
+</html>

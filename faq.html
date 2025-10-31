@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>AI Проводник — Часто задаваемые вопросы</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #E31E24;
+      --red-dark: #B90F16;
+      --text: #2B2B2B;
+      --bg: #F7F7F7;
+      --card: #FFFFFF;
+      --muted: #666;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* Header Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+      color: #fff;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 17px;
+      opacity: 0.95;
+      margin-bottom: 20px;
+    }
+    .badges {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Navigation */
+    nav {
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.2s ease;
+    }
+    nav a:hover {
+      background: rgba(227,30,36,0.08);
+      color: var(--red);
+    }
+    nav a.active {
+      background: var(--red);
+      color: white;
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 900px;
+      margin: 40px auto 60px;
+      padding: 0 16px;
+    }
+
+    /* Section Headers */
+    .section-header {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--red-dark);
+      margin: 40px 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--red);
+    }
+
+    /* FAQ Items */
+    .faq-item {
+      background: var(--card);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      transition: box-shadow 0.2s ease;
+    }
+    .faq-item:hover {
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 22px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+    .faq-question:hover {
+      background: rgba(227,30,36,0.03);
+      color: var(--red);
+    }
+
+    .arrow {
+      font-size: 18px;
+      color: var(--red);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+    .faq-item.active .arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      background: rgba(247,247,247,0.5);
+    }
+    .faq-item.active .faq-answer {
+      max-height: 600px;
+      padding: 18px 22px;
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .faq-answer p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .faq-answer strong {
+      color: var(--red-dark);
+      font-weight: 600;
+    }
+
+    /* CTA Box */
+    .cta-box {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: white;
+      padding: 40px 32px;
+      border-radius: var(--radius);
+      text-align: center;
+      margin: 50px 0;
+      box-shadow: 0 8px 24px rgba(227,30,36,0.25);
+    }
+    .cta-box h3 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .cta-box p {
+      font-size: 16px;
+      opacity: 0.95;
+      margin-bottom: 24px;
+    }
+    .btn-ai {
+      display: inline-block;
+      padding: 14px 32px;
+      background: white;
+      color: var(--red);
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .btn-ai:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    /* Footer */
+    footer {
+      background: #2B2B2B;
+      color: rgba(255,255,255,0.8);
+      text-align: center;
+      padding: 32px 24px;
+      margin-top: 60px;
+    }
+    footer p {
+      margin: 6px 0;
+    }
+    footer .small {
+      font-size: 13px;
+      opacity: 0.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 32px; }
+      .section-header { font-size: 20px; }
+      .cta-box h3 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>❓ Часто задаваемые вопросы</h1>
+    <p>Ответы на самые популярные вопросы пассажиров</p>
+    <div class="badges">
+      <span class="badge">База знаний</span>
+      <span class="badge">AI-помощник</span>
+    </div>
+  </div>
+
+  <nav>
+    <div class="container">
+      <a href="index.html">📋 Меню</a>
+      <a href="faq.html" class="active">❓ FAQ</a>
+      <a href="order.html">🛒 Заказать</a>
+      <a href="about.html">ℹ️ О сервисе</a>
+    </div>
+  </nav>
+
+  <div class="wrap" id="faq-container"></div>
+
+  <div class="wrap">
+    <div class="cta-box">
+      <h3>🤖 Не нашли ответ?</h3>
+      <p>Задайте любой вопрос AI-помощнику — он ответит за 5 секунд!</p>
+      <a href="https://t.me/YOUR_BOT_USERNAME" class="btn-ai">Спросить AI</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>🚂 AI Проводник</strong> — цифровой помощник пассажиров РЖД</p>
+    <p class="small">Сервис работает 24/7 в тестовом режиме</p>
+  </footer>
+
+  <script>
+    const FAQ_DATA = [
+      {
+        category: "💳 Оплата и заказы",
+        questions: [
+          {
+            q: "Как оплатить заказ?",
+            a: "<strong>Наличными или картой</strong> проводнику при получении. Принимаем карты любых банков (Visa, Mastercard, МИР). Также можно оплатить через СБП по QR-коду."
+          },
+          {
+            q: "Сколько ждать заказ?",
+            a: "Обычно <strong>10-15 минут</strong> в зависимости от загруженности. В часы пик (утро, вечер) может быть чуть дольше. Проводник предупредит при задержке."
+          },
+          {
+            q: "Можно ли отменить заказ?",
+            a: "Да, до момента получения. Просто сообщите проводнику или через бота. Деньги не списываются до получения заказа."
+          },
+          {
+            q: "Есть ли скидки и льготы?",
+            a: "<strong>Бесплатно:</strong> детям до 5 лет.<br><strong>Скидка 50%:</strong> инвалидам I группы, детям до 10 лет (при наличии льготного билета)."
+          }
+        ]
+      },
+      {
+        category: "📋 Правила поездки",
+        questions: [
+          {
+            q: "Можно ли курить в поезде?",
+            a: "🚭 <strong>Нет, курение в вагоне запрещено законом РФ.</strong> Курить можно только на платформах станций во время остановок. Штраф за нарушение — до 1500₽."
+          },
+          {
+            q: "Когда тихий час?",
+            a: "⏰ С <strong>22:00 до 07:00</strong> просьба соблюдать тишину. Музыку/видео слушайте только в наушниках, избегайте громких разговоров."
+          },
+          {
+            q: "Можно ли провозить животных?",
+            a: "🐕 Да, мелких животных — в переносках (не более 180 см в сумме измерений). Крупных собак — только в отдельном купе с выкупом всех мест. Нужна ветеринарная справка."
+          },
+          {
+            q: "Сколько багажа можно взять?",
+            a: "🧳 <strong>Бесплатно до 36 кг</strong> (ручная кладь + багаж). Габариты одного места — до 180 см в сумме измерений. Сверх нормы — доплата 150₽/место."
+          }
+        ]
+      },
+      {
+        category: "🚿 Удобства в вагоне",
+        questions: [
+          {
+            q: "Где находится туалет?",
+            a: "🚻 В конце каждого вагона (обычно 2 туалета). Закрываются за 15 минут до станции и во время стоянки. Открываются после отправления поезда."
+          },
+          {
+            q: "Есть ли розетки для зарядки?",
+            a: "🔌 Да! В коридоре (220В) и в некоторых купе. Если розетка не работает — сообщите проводнику. В новых вагонах есть USB-порты у каждого места."
+          },
+          {
+            q: "Постельное бельё платное?",
+            a: "🛏️ В плацкарте и купе бельё <strong>включено в стоимость билета</strong>. В сидячих вагонах можно взять комплект за 150₽ у проводника."
+          },
+          {
+            q: "Где взять кипяток?",
+            a: "♨️ В купе проводника — <strong>бесплатно круглосуточно</strong>. Можете принести свою кружку или попросить одноразовый стакан (5₽)."
+          },
+          {
+            q: "Есть ли Wi-Fi в поезде?",
+            a: "📶 В новых вагонах РЖД есть бесплатный Wi-Fi (сеть <strong>RZD_FREE</strong>). Скорость ограничена, но достаточна для мессенджеров и AI-бота."
+          }
+        ]
+      },
+      {
+        category: "🤖 О боте и сервисе",
+        questions: [
+          {
+            q: "Как работает AI-помощник?",
+            a: "Это нейросеть GigaChat от Сбера, обученная отвечать на вопросы о РЖД. Она помнит историю диалога и может помочь с нестандартными вопросами."
+          },
+          {
+            q: "Бот работает без интернета?",
+            a: "❌ Нет, нужен интернет (Wi-Fi в поезде или мобильный). В новых вагонах РЖД есть бесплатный Wi-Fi (сеть <strong>RZD_FREE</strong>)."
+          },
+          {
+            q: "Бот сохраняет личные данные?",
+            a: "🔒 Мы храним только номер вагона/места для доставки заказа. История сообщений хранится временно для работы AI. Оплату принимает проводник напрямую — без передачи данных карты."
+          },
+          {
+            q: "Можно ли вызвать настоящего проводника через бота?",
+            a: "✅ Да! Нажмите кнопку <strong>«Вызвать проводника»</strong> в меню бота — он получит уведомление с вашим местом и подойдёт в течение 5 минут."
+          }
+        ]
+      }
+    ];
+
+    const container = document.getElementById("faq-container");
+
+    FAQ_DATA.forEach(section => {
+      const sectionEl = document.createElement("div");
+      sectionEl.innerHTML = `<h2 class="section-header">${section.category}</h2>`;
+      container.appendChild(sectionEl);
+
+      section.questions.forEach(item => {
+        const faqItem = document.createElement("div");
+        faqItem.className = "faq-item";
+        faqItem.innerHTML = `
+          <button class="faq-question">
+            <span>${item.q}</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>${item.a}</p>
+          </div>
+        `;
+        container.appendChild(faqItem);
+
+        const btn = faqItem.querySelector(".faq-question");
+        btn.addEventListener("click", () => {
+          const isActive = faqItem.classList.contains("active");
+          
+          // Закрываем все
+          document.querySelectorAll(".faq-item").forEach(el => {
+            el.classList.remove("active");
+          });
+          
+          // Открываем текущий (если был закрыт)
+          if (!isActive) {
+            faqItem.classList.add("active");
+          }
+        });
+      });
+    });
+
+    // Открываем первый вопрос по умолчанию
+    setTimeout(() => {
+      const firstItem = document.querySelector(".faq-item");
+      if (firstItem) firstItem.classList.add("active");
+    }, 100);
+  </script>
+</body>
+</html>
